@@ -1,0 +1,342 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0a;--surface:#111;--surface2:#181818;--border:#2a2a2a;
+  --text:#f0f0f0;--muted:#888;--accent:#c8a96e;--accent2:#e8c98e;
+  --purple:#9b7fe8;--radius:12px
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+a{text-decoration:none;color:inherit}
+
+nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 2rem;border-bottom:1px solid var(--border);
+  background:rgba(10,10,10,0.95);position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(12px)
+}
+.logo{font-size:17px;font-weight:600;letter-spacing:0.12em;color:var(--text)}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:2rem;font-size:13px;color:var(--muted);font-weight:400}
+.nav-links span{cursor:pointer;transition:color 0.2s}.nav-links span:hover{color:var(--text)}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.cart-pill{
+  display:flex;align-items:center;gap:8px;padding:7px 16px;
+  border:1px solid var(--border);border-radius:40px;
+  font-size:13px;cursor:pointer;transition:border-color 0.2s;background:transparent;color:var(--text)
+}
+.cart-pill:hover{border-color:var(--accent)}
+.cart-num{
+  background:var(--accent);color:#000;border-radius:50%;
+  width:18px;height:18px;font-size:10px;font-weight:600;
+  display:flex;align-items:center;justify-content:center
+}
+
+.hero{
+  padding:5rem 2rem 4rem;text-align:center;
+  background:linear-gradient(180deg,#0a0a0a 0%,#111118 100%);
+  border-bottom:1px solid var(--border);position:relative;overflow:hidden
+}
+.hero::before{
+  content:'';position:absolute;top:-40%;left:50%;transform:translateX(-50%);
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(155,127,232,0.08) 0%,transparent 70%);
+  pointer-events:none
+}
+.hero-eyebrow{font-size:11px;letter-spacing:0.2em;color:var(--accent);font-weight:500;margin-bottom:1.5rem;text-transform:uppercase}
+.hero h1{font-size:clamp(36px,6vw,64px);font-weight:300;line-height:1.1;margin-bottom:1.25rem;letter-spacing:-0.02em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:15px;color:var(--muted);max-width:440px;margin:0 auto 2.5rem;line-height:1.7;font-weight:300}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{
+  padding:12px 28px;background:var(--accent);color:#000;
+  border:none;border-radius:40px;font-size:14px;font-weight:600;
+  cursor:pointer;transition:background 0.2s,transform 0.15s
+}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-1px)}
+.btn-ghost{
+  padding:12px 28px;background:transparent;color:var(--text);
+  border:1px solid var(--border);border-radius:40px;font-size:14px;
+  cursor:pointer;transition:border-color 0.2s,transform 0.15s
+}
+.btn-ghost:hover{border-color:var(--muted);transform:translateY(-1px)}
+
+.brand-strip{
+  display:flex;align-items:center;justify-content:center;gap:3rem;
+  padding:1.5rem 2rem;border-bottom:1px solid var(--border);
+  background:var(--surface)
+}
+.brand-item{font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);font-weight:500}
+
+.shop{padding:3rem 2rem}
+.shop-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.75rem;flex-wrap:gap}
+.shop-title{font-size:22px;font-weight:500}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.fb{
+  padding:6px 16px;font-size:12px;border:1px solid var(--border);
+  border-radius:40px;background:transparent;color:var(--muted);
+  cursor:pointer;transition:all 0.2s;font-weight:400;letter-spacing:0.02em
+}
+.fb:hover{border-color:var(--muted);color:var(--text)}
+.fb.active{background:var(--accent);color:#000;border-color:var(--accent);font-weight:600}
+
+.pgrid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden
+}
+.pcard{
+  background:var(--surface);padding:1.5rem;cursor:pointer;
+  transition:background 0.2s;position:relative
+}
+.pcard:hover{background:var(--surface2)}
+.pcard-vis{
+  width:100%;height:160px;display:flex;align-items:center;justify-content:center;
+  margin-bottom:1.25rem;border-radius:8px;background:var(--surface2);
+  font-size:52px;position:relative;overflow:hidden
+}
+.pcard-vis .shimmer{
+  position:absolute;inset:0;
+  background:linear-gradient(105deg,transparent 40%,rgba(200,169,110,0.06) 50%,transparent 60%);
+  transform:translateX(-100%);transition:transform 0.6s
+}
+.pcard:hover .shimmer{transform:translateX(100%)}
+.ptag{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:5px}
+.pname{font-size:14px;font-weight:500;color:var(--text);margin-bottom:4px;line-height:1.4}
+.pdesc{font-size:12px;color:var(--muted);margin-bottom:1rem;line-height:1.6;font-weight:300}
+.pfoot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pprice{font-size:16px;font-weight:500;color:var(--text)}
+.prec{font-size:10px;background:rgba(155,127,232,0.15);color:var(--purple);padding:3px 8px;border-radius:20px;font-weight:500}
+.qadd{
+  padding:7px 14px;font-size:12px;background:var(--accent);color:#000;
+  border:none;border-radius:20px;cursor:pointer;font-weight:600;
+  transition:background 0.15s,transform 0.1s;white-space:nowrap
+}
+.qadd:hover{background:var(--accent2)}
+.qadd:active{transform:scale(0.96)}
+.added-flash{
+  position:absolute;top:10px;right:10px;
+  background:var(--accent);color:#000;font-size:10px;font-weight:700;
+  padding:4px 10px;border-radius:20px;opacity:0;transition:opacity 0.3s;pointer-events:none
+}
+.added-flash.show{opacity:1}
+
+.cart-overlay{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:98;
+  backdrop-filter:blur(4px)
+}
+.cart-overlay.open{display:block}
+.cart-drawer{
+  display:none;position:fixed;top:0;right:0;width:340px;height:100%;
+  background:var(--surface);border-left:1px solid var(--border);
+  padding:0;z-index:99;overflow:hidden;flex-direction:column
+}
+.cart-drawer.open{display:flex}
+.cart-head{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.5rem;border-bottom:1px solid var(--border)
+}
+.cart-head h2{font-size:16px;font-weight:500;letter-spacing:0.05em}
+.cx{background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;line-height:1}
+.cart-body{flex:1;overflow-y:auto;padding:1.25rem}
+.ci{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  padding:12px 0;border-bottom:1px solid var(--border);gap:8px
+}
+.ci-info .ci-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px}
+.ci-info .ci-price{font-size:12px;color:var(--muted)}
+.ci-rm{background:none;border:1px solid var(--border);color:var(--muted);cursor:pointer;border-radius:50%;width:22px;height:22px;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.ci-rm:hover{border-color:var(--muted);color:var(--text)}
+.cart-empty-msg{text-align:center;color:var(--muted);font-size:14px;font-weight:300;margin-top:3rem}
+.cart-foot{padding:1.25rem;border-top:1px solid var(--border)}
+.cart-total{display:flex;justify-content:space-between;font-size:15px;font-weight:500;margin-bottom:1rem;color:var(--text)}
+.checkout-btn{
+  width:100%;padding:13px;background:var(--accent);color:#000;
+  border:none;border-radius:40px;font-size:14px;font-weight:700;
+  cursor:pointer;letter-spacing:0.04em;transition:background 0.2s
+}
+.checkout-btn:hover{background:var(--accent2)}
+</style>
+
+<div style="background:var(--bg);min-height:100vh">
+
+<nav>
+  <div class="logo">DRY<span>-</span>HOUSE <span style="color:var(--muted);font-weight:300">GLASS</span></div>
+  <div class="nav-links">
+    <span onclick="scrollShop()">shop</span>
+    <span>brands</span>
+    <span>about</span>
+  </div>
+  <div class="nav-right">
+    <button class="cart-pill" onclick="toggleCart()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+      cart <span class="cart-num" id="cnt">0</span>
+    </button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero::before"></div>
+  <p class="hero-eyebrow">premium glass accessories</p>
+  <h1>Crafted for the<br><em>serious dabber.</em></h1>
+  <p>ERIG tops, terp pearls, bong slides — compatible with Puffco, Dr Dabber, Focus V and more.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="scrollShop()">shop all products</button>
+    <button class="btn-ghost" onclick="setFilter('rec')">staff picks</button>
+  </div>
+</div>
+
+<div class="brand-strip">
+  <span class="brand-item">Puffco</span>
+  <span style="color:var(--border)">—</span>
+  <span class="brand-item">Dr Dabber</span>
+  <span style="color:var(--border)">—</span>
+  <span class="brand-item">Focus V</span>
+  <span style="color:var(--border)">—</span>
+  <span class="brand-item">Terp Pearls</span>
+  <span style="color:var(--border)">—</span>
+  <span class="brand-item">Bong Slides</span>
+</div>
+
+<div class="shop" id="shop-section">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:12px">
+    <p style="font-size:20px;font-weight:500;letter-spacing:-0.01em">all products</p>
+    <div class="filters" id="filter-row"></div>
+  </div>
+  <div class="pgrid" id="pgrid"></div>
+</div>
+</div>
+
+<div class="cart-overlay" id="overlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="drawer">
+  <div class="cart-head">
+    <h2>your cart</h2>
+    <button class="cx" onclick="toggleCart()">×</button>
+  </div>
+  <div class="cart-body" id="cbody">
+    <p class="cart-empty-msg">nothing in your cart yet.</p>
+  </div>
+  <div id="cfoot" style="display:none">
+    <div class="cart-foot">
+      <div class="cart-total"><span>total</span><span id="ctotal">$0.00</span></div>
+      <button class="checkout-btn">checkout →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const products=[
+  {id:1,cat:"erig",name:"Puffco Peak Pro — quartz top",brand:"Puffco",desc:"Deep bucket, thick walls, even heat distribution.",price:34.99,e:"🔬",rec:false},
+  {id:2,cat:"erig",name:"Puffco Peak — quartz top",brand:"Puffco",desc:"OEM-style quartz replacement for the original Peak.",price:29.99,e:"🔬",rec:false},
+  {id:3,cat:"erig",name:"Dr Dabber Switch — quartz top",brand:"Dr Dabber",desc:"Quartz bucket for the Switch induction rig.",price:32.99,e:"🔬",rec:true},
+  {id:4,cat:"erig",name:"Dr Dabber Switch — titanium top",brand:"Dr Dabber",desc:"Titanium insert, fast heat retention, durable.",price:27.99,e:"⚙️",rec:false},
+  {id:5,cat:"erig",name:"Focus V Carta 2 — quartz top",brand:"Focus V",desc:"Precision quartz atomizer top for the Carta 2.",price:31.99,e:"🔬",rec:true},
+  {id:6,cat:"erig",name:"Focus V Carta — quartz top",brand:"Focus V",desc:"Original Carta quartz bucket, straight-walled.",price:26.99,e:"🔬",rec:false},
+  {id:7,cat:"pearls",name:"Terp pearl 2mm — quartz",brand:"Pearls",desc:"Tiny 2mm for compact bangers & ERIG tops.",price:3.99,e:"⬜",rec:false},
+  {id:8,cat:"pearls",name:"Terp pearl 3mm — quartz",brand:"Pearls",desc:"Light spin, great for low-temp sessions.",price:3.99,e:"⬜",rec:false},
+  {id:9,cat:"pearls",name:"Terp pearl 4mm — quartz",brand:"Pearls",desc:"The go-to size. Fits nearly every banger.",price:4.49,e:"⬜",rec:true},
+  {id:10,cat:"pearls",name:"Terp pearl 5mm — ruby",brand:"Pearls",desc:"Ruby for exceptional heat retention & flavor.",price:7.99,e:"🔴",rec:true},
+  {id:11,cat:"pearls",name:"Terp pearl 6mm — quartz",brand:"Pearls",desc:"XL pearl for wide 30mm+ bangers.",price:5.49,e:"⬜",rec:false},
+  {id:12,cat:"pearls",name:"Pearl 3-pack — 4mm quartz",brand:"Pearls",desc:"Three 4mm quartz pearls, bundle price.",price:10.99,e:"⬜",rec:false},
+  {id:13,cat:"slides",name:"Bowl slide — 14mm male",brand:"Glass",desc:"Thick borosilicate funnel bowl, 14mm male.",price:12.99,e:"🟣",rec:false},
+  {id:14,cat:"slides",name:"Bowl slide — 18.8mm male",brand:"Glass",desc:"Wide funnel bowl, 18.8mm male, deep pack.",price:14.99,e:"🟣",rec:false},
+  {id:15,cat:"slides",name:"Color swirl slide — 14mm",brand:"Glass",desc:"Handblown swirl with built-in handle.",price:16.99,e:"🎨",rec:false},
+  {id:16,cat:"slides",name:"Color swirl slide — 18.8mm",brand:"Glass",desc:"Wide 18.8mm handblown color swirl.",price:18.99,e:"🎨",rec:false},
+  {id:17,cat:"rec",name:"Directional carb cap",brand:"Accessories",desc:"Spins your pearls. Pairs with any flat-top banger.",price:11.99,e:"🌀",rec:true},
+  {id:18,cat:"rec",name:"Bubble carb cap — universal",brand:"Accessories",desc:"Tight seal + swirl for 20–25mm bangers.",price:9.99,e:"⭕",rec:true},
+  {id:19,cat:"rec",name:"Quartz insert",brand:"Accessories",desc:"Cold-start drop-in insert, clean flavor.",price:14.99,e:"💎",rec:true},
+  {id:20,cat:"rec",name:"Dab tool — quartz tip",brand:"Accessories",desc:"Stainless wand, quartz tip, heat-resistant grip.",price:8.99,e:"🔧",rec:false},
+  {id:21,cat:"rec",name:"ISO wipes 50-pack",brand:"Accessories",desc:"99% isopropyl wipes, individually wrapped.",price:6.99,e:"🧼",rec:false},
+  {id:22,cat:"rec",name:"Starter bundle — banger + pearl + cap",brand:"Bundle",desc:"14mm banger, 4mm pearl, directional cap. Save $6.",price:29.99,e:"📦",rec:true},
+];
+
+const filters=[
+  {k:"all",l:"all"},
+  {k:"erig",l:"ERIG tops"},
+  {k:"pearls",l:"terp pearls"},
+  {k:"slides",l:"slides"},
+  {k:"rec",l:"staff picks"},
+];
+
+let active="all";
+let cart=[];
+
+function renderFilters(){
+  document.getElementById("filter-row").innerHTML=filters.map(f=>
+    `<button class="fb${active===f.k?' active':''}" onclick="setFilter('${f.k}')">${f.l}</button>`
+  ).join("");
+}
+
+function setFilter(k){active=k;renderFilters();renderGrid()}
+
+function renderGrid(){
+  const list=active==="all"?products:active==="rec"?products.filter(p=>p.rec):products.filter(p=>p.cat===active);
+  document.getElementById("pgrid").innerHTML=list.map(p=>`
+    <div class="pcard" id="pc${p.id}">
+      <div class="pcard-vis">
+        <span style="font-size:52px">${p.e}</span>
+        <div class="shimmer"></div>
+      </div>
+      <div class="ptag">${p.brand}</div>
+      <div class="pname">${p.name}</div>
+      <div class="pdesc">${p.desc}</div>
+      <div class="pfoot">
+        <div>
+          <div class="pprice">$${p.price.toFixed(2)}</div>
+          ${p.rec?'<div class="prec" style="margin-top:4px">staff pick</div>':''}
+        </div>
+        <button class="qadd" onclick="addCart(${p.id},this)">add to cart</button>
+      </div>
+      <div class="added-flash" id="fl${p.id}">added ✓</div>
+    </div>
+  `).join("");
+}
+
+function addCart(id,btn){
+  const p=products.find(x=>x.id===id);
+  cart.push({...p,uid:Date.now()+Math.random()});
+  updateCart();
+  const fl=document.getElementById("fl"+id);
+  if(fl){fl.classList.add("show");setTimeout(()=>fl.classList.remove("show"),1200)}
+  btn.textContent="added ✓";
+  setTimeout(()=>{btn.textContent="add to cart"},1200);
+}
+
+function removeCart(uid){
+  cart=cart.filter(i=>i.uid!==uid);
+  updateCart();
+}
+
+function updateCart(){
+  document.getElementById("cnt").textContent=cart.length;
+  const body=document.getElementById("cbody");
+  const foot=document.getElementById("cfoot");
+  if(!cart.length){
+    body.innerHTML='<p class="cart-empty-msg">nothing in your cart yet.</p>';
+    foot.style.display="none";return;
+  }
+  body.innerHTML=cart.map(i=>`
+    <div class="ci">
+      <div class="ci-info">
+        <div class="ci-name">${i.name}</div>
+        <div class="ci-price">$${i.price.toFixed(2)}</div>
+      </div>
+      <button class="ci-rm" onclick="removeCart(${i.uid})">×</button>
+    </div>
+  `).join("");
+  document.getElementById("ctotal").textContent="$"+cart.reduce((s,i)=>s+i.price,0).toFixed(2);
+  foot.style.display="block";
+}
+
+function toggleCart(){
+  document.getElementById("drawer").classList.toggle("open");
+  document.getElementById("overlay").classList.toggle("open");
+}
+
+function scrollShop(){
+  document.getElementById("shop-section").scrollIntoView({behavior:"smooth"});
+}
+
+renderFilters();
+renderGrid();
+</script>
